@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>China Trip Budget</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">China Study Trip · Feb–Aug 2026</p>
+          <h1>Budget tracker</h1>
+        </div>
+        <button id="refreshRateBtn" class="ghost-btn" type="button">
+          Refresh rate
+        </button>
+      </header>
+
+      <section class="card budget-card">
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">Trip budget</p>
+            <h2>Total</h2>
+          </div>
+          <div class="rate-pill" id="rateInfo">1 € = -- RMB</div>
+        </div>
+        <div class="budget-grid">
+          <div class="metric">
+            <p class="label">Budget (EUR)</p>
+            <p class="value" id="budgetEur">€0</p>
+          </div>
+          <div class="metric">
+            <p class="label">Budget (RMB)</p>
+            <p class="value" id="budgetRmb">¥0</p>
+          </div>
+          <div class="metric">
+            <p class="label">Spent</p>
+            <p class="value" id="spent">€0</p>
+            <p class="subvalue" id="spentRmb">¥0</p>
+          </div>
+          <div class="metric">
+            <p class="label">Remaining</p>
+            <p class="value accent" id="remaining">€0</p>
+            <p class="subvalue" id="remainingRmb">¥0</p>
+          </div>
+        </div>
+        <form id="budgetForm" class="inline-form">
+          <div class="field">
+            <label for="budgetInput">Set / update budget (€)</label>
+            <input
+              id="budgetInput"
+              name="budget"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="e.g. 4500"
+              required
+            />
+          </div>
+          <button type="submit" class="primary-btn">Save budget</button>
+        </form>
+        <p class="helper" id="rateMeta">Rate fetched: --</p>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">New expense</p>
+            <h2>Add entry</h2>
+          </div>
+        </div>
+        <form id="expenseForm" class="grid-form">
+          <div class="field">
+            <label for="amountInput">Amount (RMB)</label>
+            <input
+              id="amountInput"
+              name="amount"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="e.g. 80"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="categoryInput">Category</label>
+            <select id="categoryInput" name="category" required>
+              <option value="">Select</option>
+              <option value="food">Food</option>
+              <option value="accommodation">Accommodation</option>
+              <option value="transport">Transport</option>
+              <option value="leisure">Leisure</option>
+              <option value="groceries">Groceries</option>
+              <option value="study">Study</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dateInput">Date</label>
+            <input id="dateInput" name="date" type="date" required />
+          </div>
+          <div class="field full">
+            <label for="noteInput">Note (optional)</label>
+            <textarea
+              id="noteInput"
+              name="note"
+              rows="2"
+              placeholder="Add context..."
+            ></textarea>
+          </div>
+          <div class="field full">
+            <label for="goalSelect">Assign to saving goal (optional)</label>
+            <select id="goalSelect" name="goal">
+              <option value="">No goal</option>
+            </select>
+          </div>
+          <button type="submit" class="primary-btn full">Add expense</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">Saving goals</p>
+            <h2>Trips & plans</h2>
+          </div>
+        </div>
+        <form id="goalForm" class="grid-form goals-form">
+          <div class="field">
+            <label for="goalNameInput">Goal name</label>
+            <input
+              id="goalNameInput"
+              name="goalName"
+              type="text"
+              placeholder="e.g. Weekend in Shanghai"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="goalAmountInput">Target budget (RMB)</label>
+            <input
+              id="goalAmountInput"
+              name="goalAmount"
+              type="number"
+              min="0"
+              step="0.01"
+              placeholder="e.g. 1500"
+              required
+            />
+          </div>
+          <div class="field full">
+            <label for="goalNoteInput">Notes (optional)</label>
+            <input
+              id="goalNoteInput"
+              name="goalNote"
+              type="text"
+              placeholder="City, dates, who you're going with..."
+            />
+          </div>
+          <button type="submit" class="primary-btn full">Add goal</button>
+        </form>
+        <div id="goalsList" class="goals-list"></div>
+        <p class="helper" id="goalsEmpty">No goals yet. Create one for each city trip.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">Expenses</p>
+            <h2>History</h2>
+          </div>
+          <div class="actions">
+            <button id="exportBtn" class="ghost-btn" type="button">
+              Export PDF
+            </button>
+            <button id="resetBtn" class="danger-btn" type="button">
+              Clear list
+            </button>
+          </div>
+        </div>
+        <div class="filters">
+          <div class="field">
+            <label for="categoryFilter">Category</label>
+            <select id="categoryFilter">
+              <option value="all">All</option>
+              <option value="food">Food</option>
+              <option value="accommodation">Accommodation</option>
+              <option value="transport">Transport</option>
+              <option value="leisure">Leisure</option>
+              <option value="groceries">Groceries</option>
+              <option value="study">Study</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sortSelect">Sort by</label>
+            <select id="sortSelect">
+              <option value="date-desc">Date (newest)</option>
+              <option value="date-asc">Date (oldest)</option>
+              <option value="amount-desc">Amount (high → low)</option>
+              <option value="amount-asc">Amount (low → high)</option>
+            </select>
+          </div>
+        </div>
+        <ul id="expenseList" class="expense-list"></ul>
+        <p class="helper" id="emptyState">No expenses yet. Add your first one!</p>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">Insights</p>
+            <h2>Where your money goes</h2>
+          </div>
+        </div>
+        <div class="insights-section">
+          <div class="insight-block">
+            <p class="label">By category (all time)</p>
+            <div id="categoryChart" class="bar-chart"></div>
+          </div>
+          <div class="insight-block">
+            <p class="label">Last 7 days (RMB per day)</p>
+            <div id="recentChart" class="bar-chart bar-chart--compact"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
+

@@ -1,3 +1,5 @@
+<img width="1090" height="892" alt="image" src="https://github.com/user-attachments/assets/d5cdd4c9-7484-40eb-86ef-8348ca544c79" />
+
 ## China Trip Budgeting App
 
 A mobile‑first web app to track your budget for a long study trip in China (Feb–Aug 2026).  
